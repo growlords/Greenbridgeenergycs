@@ -202,7 +202,7 @@ export default function QueryForm() {
       <div
         role="status"
         aria-live="polite"
-        className="rounded-2xl border border-[#DCD8CE] bg-white p-7 sm:p-10 shadow-[0_1px_2px_rgba(20,33,27,0.04)]"
+        className="rounded-2xl border border-[#DCD8CE] bg-white p-5 sm:p-8 lg:p-10 shadow-[0_1px_2px_rgba(20,33,27,0.04)] min-w-0"
       >
         <div className="inline-flex size-11 items-center justify-center rounded-full bg-[#E5EFEA] text-[#0F3F2E]">
           <CheckCircle2 className="size-6" strokeWidth={1.75} />
@@ -211,32 +211,32 @@ export default function QueryForm() {
         <h3 className="mt-5 font-display text-3xl sm:text-4xl tracking-[-0.01em] text-[#14211B]">
           Query received, {submittedRecord.name.split(' ')[0]}.
         </h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-[#4A5A52]">
+        <p className="mt-3 text-[15px] leading-relaxed text-[#4A5A52] break-words">
           Thank you for reaching out to Green Bridge Energy. Our team typically
           replies within one business day to{' '}
-          <span className="font-medium text-[#14211B]">
+          <span className="font-medium text-[#14211B] break-all">
             {submittedRecord.email}
           </span>
           .
         </p>
 
-        <dl className="mt-7 divide-y divide-[#EFECE4] rounded-xl border border-[#DCD8CE] bg-[#FAF9F5] px-5">
-          <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
+        <dl className="mt-7 divide-y divide-[#EFECE4] rounded-xl border border-[#DCD8CE] bg-[#FAF9F5] px-4 sm:px-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 py-3.5 text-sm">
             <dt className="text-[#5C6B63]">Reference ID</dt>
             <dd className="font-mono text-xs font-semibold text-[#0F3F2E] tabular-nums">
               {submittedRecord.referenceId}
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 py-3.5 text-sm">
             <dt className="text-[#5C6B63]">Topic</dt>
             <dd className="font-medium text-[#14211B]">
               {selectedType?.label || 'General Query'}
             </dd>
           </div>
           {submittedRecord.location ? (
-            <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 py-3.5 text-sm">
               <dt className="text-[#5C6B63]">Location</dt>
-              <dd className="font-medium text-[#14211B]">
+              <dd className="font-medium text-[#14211B] break-words">
                 {submittedRecord.location}
               </dd>
             </div>
@@ -270,7 +270,7 @@ export default function QueryForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-[#DCD8CE] bg-white p-6 sm:p-9 lg:p-10 shadow-[0_1px_2px_rgba(20,33,27,0.04)]"
+      className="rounded-2xl border border-[#DCD8CE] bg-white p-5 sm:p-8 lg:p-10 shadow-[0_1px_2px_rgba(20,33,27,0.04)] min-w-0"
     >
       {/* Query type selector */}
       <fieldset className="mb-7">
@@ -285,7 +285,7 @@ export default function QueryForm() {
             return (
               <label
                 key={type.id}
-                className={`relative flex flex-col gap-1.5 rounded-xl border p-3.5 cursor-pointer transition-all duration-150 ${
+                className={`relative min-w-0 flex flex-col gap-1.5 rounded-xl border p-3 sm:p-3.5 cursor-pointer transition-all duration-150 ${
                   active
                     ? 'border-[#0F3F2E] bg-[#E5EFEA]/70 text-[#0F3F2E]'
                     : 'border-[#DCD8CE] bg-[#FAF9F5] text-[#14211B] hover:border-[#9DA6A0] hover:bg-white'
@@ -303,10 +303,10 @@ export default function QueryForm() {
                   className={`size-4 ${active ? 'text-[#0F3F2E]' : 'text-[#5C6B63]'}`}
                   strokeWidth={1.75}
                 />
-                <span className="text-[13px] font-semibold leading-tight mt-1">
+                <span className="text-[12.5px] sm:text-[13px] font-semibold leading-tight mt-1 break-words">
                   {type.label}
                 </span>
-                <span className="text-[11px] leading-snug text-[#5C6B63]">
+                <span className="text-[11px] leading-snug text-[#5C6B63] break-words">
                   {type.description}
                 </span>
               </label>
@@ -335,7 +335,7 @@ export default function QueryForm() {
             placeholder="Alex Morgan"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? 'query-name-error' : undefined}
-            className={`w-full h-11 rounded-lg border bg-white px-3.5 text-[15px] text-[#14211B] placeholder:text-[#76847D] transition-colors duration-150 focus:outline-none focus:ring-2 ${
+            className={`w-full h-11 rounded-lg border bg-white px-3.5 text-base sm:text-[15px] text-[#14211B] placeholder:text-[#76847D] transition-colors duration-150 focus:outline-none focus:ring-2 ${
               errors.name
                 ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
                 : 'border-[#C5C0B3] hover:border-[#8B938E] focus:border-[#0F3F2E] focus:ring-[#0F3F2E]/15'
@@ -370,7 +370,7 @@ export default function QueryForm() {
             placeholder="alex@example.com"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'query-email-error' : undefined}
-            className={`w-full h-11 rounded-lg border bg-white px-3.5 text-[15px] text-[#14211B] placeholder:text-[#76847D] transition-colors duration-150 focus:outline-none focus:ring-2 ${
+            className={`w-full h-11 rounded-lg border bg-white px-3.5 text-base sm:text-[15px] text-[#14211B] placeholder:text-[#76847D] transition-colors duration-150 focus:outline-none focus:ring-2 ${
               errors.email
                 ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
                 : 'border-[#C5C0B3] hover:border-[#8B938E] focus:border-[#0F3F2E] focus:ring-[#0F3F2E]/15'
@@ -408,7 +408,7 @@ export default function QueryForm() {
             placeholder="+1 (555) 012-3456"
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? 'query-phone-error' : undefined}
-            className={`w-full h-11 rounded-lg border bg-white px-3.5 text-[15px] text-[#14211B] placeholder:text-[#76847D] transition-colors duration-150 focus:outline-none focus:ring-2 ${
+            className={`w-full h-11 rounded-lg border bg-white px-3.5 text-base sm:text-[15px] text-[#14211B] placeholder:text-[#76847D] transition-colors duration-150 focus:outline-none focus:ring-2 ${
               errors.phone
                 ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
                 : 'border-[#C5C0B3] hover:border-[#8B938E] focus:border-[#0F3F2E] focus:ring-[#0F3F2E]/15'
@@ -441,7 +441,7 @@ export default function QueryForm() {
             value={form.location}
             onChange={(e) => updateField('location', e.target.value)}
             placeholder="e.g. Austin, TX or 78701"
-            className="w-full h-11 rounded-lg border border-[#C5C0B3] bg-white px-3.5 text-[15px] text-[#14211B] placeholder:text-[#76847D] transition-colors duration-150 hover:border-[#8B938E] focus:border-[#0F3F2E] focus:outline-none focus:ring-2 focus:ring-[#0F3F2E]/15"
+            className="w-full h-11 rounded-lg border border-[#C5C0B3] bg-white px-3.5 text-base sm:text-[15px] text-[#14211B] placeholder:text-[#76847D] transition-colors duration-150 hover:border-[#8B938E] focus:border-[#0F3F2E] focus:outline-none focus:ring-2 focus:ring-[#0F3F2E]/15"
           />
         </div>
       </div>
@@ -462,7 +462,7 @@ export default function QueryForm() {
               name="monthlyBill"
               value={form.monthlyBill}
               onChange={(e) => updateField('monthlyBill', e.target.value)}
-              className="w-full h-11 appearance-none rounded-lg border border-[#C5C0B3] bg-white pl-3.5 pr-10 text-[15px] text-[#14211B] transition-colors duration-150 hover:border-[#8B938E] focus:border-[#0F3F2E] focus:outline-none focus:ring-2 focus:ring-[#0F3F2E]/15 cursor-pointer"
+              className="w-full h-11 appearance-none rounded-lg border border-[#C5C0B3] bg-white pl-3.5 pr-10 text-base sm:text-[15px] text-[#14211B] transition-colors duration-150 hover:border-[#8B938E] focus:border-[#0F3F2E] focus:outline-none focus:ring-2 focus:ring-[#0F3F2E]/15 cursor-pointer"
             >
               {BILL_RANGES.map((range) => (
                 <option key={range} value={range}>
@@ -499,7 +499,7 @@ export default function QueryForm() {
           aria-describedby={
             errors.message ? 'query-message-error' : 'query-message-hint'
           }
-          className={`w-full rounded-lg border bg-white px-3.5 py-3 text-[15px] leading-relaxed text-[#14211B] placeholder:text-[#76847D] resize-y min-h-[120px] transition-colors duration-150 focus:outline-none focus:ring-2 ${
+          className={`w-full rounded-lg border bg-white px-3.5 py-3 text-base sm:text-[15px] leading-relaxed text-[#14211B] placeholder:text-[#76847D] resize-y min-h-[120px] transition-colors duration-150 focus:outline-none focus:ring-2 ${
             errors.message
               ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
               : 'border-[#C5C0B3] hover:border-[#8B938E] focus:border-[#0F3F2E] focus:ring-[#0F3F2E]/15'

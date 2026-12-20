@@ -2,7 +2,7 @@ export default function Logo({ variant = 'dark', className = '' }) {
   const isLight = variant === 'light';
 
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
+    <span className={`inline-flex items-center gap-2 sm:gap-2.5 select-none max-w-full ${className}`}>
       <svg
         width="32"
         height="32"
@@ -10,7 +10,7 @@ export default function Logo({ variant = 'dark', className = '' }) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="size-7 sm:size-8 shrink-0"
       >
         <rect
           width="32"
@@ -36,7 +36,7 @@ export default function Logo({ variant = 'dark', className = '' }) {
         />
       </svg>
       <span
-        className={`whitespace-nowrap text-[14px] sm:text-[15px] font-semibold tracking-[-0.02em] leading-none ${
+        className={`whitespace-nowrap text-[13px] min-[375px]:text-[14px] sm:text-[15px] font-semibold tracking-[-0.02em] leading-none ${
           isLight ? 'text-[#F7F6F1]' : 'text-[#14211B]'
         }`}
       >

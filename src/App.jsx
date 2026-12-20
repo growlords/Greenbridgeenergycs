@@ -39,7 +39,7 @@ const PILLARS = [
 
 export default function App() {
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-[#F7F6F1] text-[#14211B]">
+    <div id="top" className="min-h-[100dvh] w-full flex flex-col bg-[#F7F6F1] text-[#14211B] overflow-x-clip">
       {/* Skip link for keyboard accessibility */}
       <a
         href="#query"
@@ -50,10 +50,10 @@ export default function App() {
 
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-[#DCD8CE]/80 bg-[#F7F6F1]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-8">
+        <div className="page-container flex h-16 items-center justify-between gap-3">
           <a
             href="#top"
-            className="min-w-0 rounded-md focus-visible:outline-offset-4"
+            className="min-w-0 shrink rounded-md focus-visible:outline-offset-4"
             aria-label="Green Bridge Energy Home"
           >
             <Logo variant="dark" />
@@ -62,7 +62,7 @@ export default function App() {
           <nav aria-label="Primary navigation" className="flex shrink-0 items-center gap-3 sm:gap-6">
             <a
               href="#focus"
-              className="hidden sm:inline-block text-sm font-medium text-[#4A5A52] transition-colors duration-150 hover:text-[#14211B]"
+              className="hidden sm:inline-block whitespace-nowrap text-sm font-medium text-[#4A5A52] transition-colors duration-150 hover:text-[#14211B]"
             >
               What’s Coming
             </a>
@@ -70,34 +70,35 @@ export default function App() {
               href="#query"
               className="inline-flex h-9 shrink-0 whitespace-nowrap items-center justify-center rounded-lg border border-[#0F3F2E] bg-transparent px-3 sm:px-4 text-xs sm:text-sm font-medium text-[#0F3F2E] transition-all duration-150 hover:bg-[#0F3F2E] hover:text-[#F7F6F1]"
             >
-              Have a Query?
+              <span className="min-[390px]:hidden">Ask Query</span>
+              <span className="hidden min-[390px]:inline">Have a Query?</span>
             </a>
           </nav>
         </div>
       </header>
 
-      <main className="flex-1">
+      <main className="flex-1 w-full">
         {/* Hero */}
         <section className="pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="page-container">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
               <div className="lg:col-span-8 min-w-0">
                 {/* Status eyebrow */}
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-[#DCD8CE] bg-white px-3.5 py-1.5 text-xs font-medium tracking-[0.04em] text-[#4A5A52]">
-                  <span className="relative flex size-2" aria-hidden="true">
+                <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#DCD8CE] bg-white px-3.5 py-1.5 text-xs font-medium tracking-[0.04em] text-[#4A5A52]">
+                  <span className="relative flex size-2 shrink-0" aria-hidden="true">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D98A1C] opacity-60" />
                     <span className="relative inline-flex size-2 rounded-full bg-[#D98A1C]" />
                   </span>
-                  <span>Coming Soon · Solar Energy</span>
+                  <span className="truncate">Coming Soon · Solar Energy</span>
                 </div>
 
-                <h1 className="mt-6 font-display text-[clamp(2.5rem,6.6vw,5.25rem)] leading-[1.03] tracking-[-0.02em] text-[#14211B]">
+                <h1 className="mt-6 font-display text-[clamp(2.25rem,6.6vw,5.25rem)] leading-[1.04] tracking-[-0.02em] text-[#14211B] break-words">
                   Clean solar power,{' '}
                   <span className="italic text-[#0F3F2E]">built to bridge</span>{' '}
                   what’s next.
                 </h1>
 
-                <p className="mt-5 sm:mt-6 max-w-xl text-[15px] sm:text-lg leading-relaxed text-[#4A5A52]">
+                <p className="mt-5 sm:mt-6 max-w-xl text-[15px] sm:text-lg leading-relaxed text-[#4A5A52] break-words">
                   Green Bridge Energy is building our new digital home for
                   residential, commercial, and battery solar projects. While we
                   get ready to launch, our team is open for early queries and
@@ -111,10 +112,13 @@ export default function App() {
                 <div className="mt-5 sm:mt-6">
                   <a
                     href="#query"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0F3F2E] underline decoration-[#0F3F2E]/35 underline-offset-4 transition-colors duration-150 hover:text-[#0A2D20] hover:decoration-[#0F3F2E]"
+                    className="inline text-sm font-medium leading-relaxed text-[#0F3F2E] underline decoration-[#0F3F2E]/35 underline-offset-4 transition-colors duration-150 hover:text-[#0A2D20] hover:decoration-[#0F3F2E]"
                   >
-                    <span>Have a question about solar? Jump to the query form</span>
-                    <ArrowDown className="size-4 shrink-0" strokeWidth={1.75} />
+                    Have a question about solar? Jump to the query{' '}
+                    <span className="whitespace-nowrap">
+                      form
+                      <ArrowDown className="ml-1 inline-block size-3.5 align-[-2px]" strokeWidth={1.75} />
+                    </span>
                   </a>
                 </div>
               </div>
@@ -150,15 +154,15 @@ export default function App() {
         {/* What's Coming Band */}
         <section
           id="focus"
-          className="border-y border-[#DCD8CE] bg-[#EFECE4]/65 py-16 sm:py-24 scroll-mt-16"
+          className="border-y border-[#DCD8CE] bg-[#EFECE4]/65 py-14 sm:py-20 lg:py-24 scroll-mt-16"
         >
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-10 border-b border-[#DCD8CE]">
-              <div>
+          <div className="page-container">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 sm:gap-6 pb-8 sm:pb-10 border-b border-[#DCD8CE]">
+              <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8E5306]">
                   What’s Coming
                 </p>
-                <h2 className="mt-3 font-display text-4xl sm:text-5xl leading-[1.06] tracking-[-0.015em] text-[#14211B]">
+                <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3rem)] leading-[1.06] tracking-[-0.015em] text-[#14211B] break-words">
                   Practical energy, honestly engineered.
                 </h2>
               </div>
@@ -204,15 +208,15 @@ export default function App() {
         </section>
 
         {/* Query Form Section */}
-        <section id="query" className="py-16 sm:py-24 lg:py-28 scroll-mt-16">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <section id="query" className="py-14 sm:py-20 lg:py-28 scroll-mt-16">
+          <div className="page-container">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-14 items-start">
               {/* Left editorial context + portrait photo */}
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-5 min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8E5306]">
                   Have a Query?
                 </p>
-                <h2 className="mt-3 font-display text-4xl sm:text-5xl leading-[1.06] tracking-[-0.015em] text-[#14211B]">
+                <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3rem)] leading-[1.06] tracking-[-0.015em] text-[#14211B] break-words">
                   Speak with our team before launch.
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-[#4A5A52]">
@@ -229,7 +233,7 @@ export default function App() {
                     <dd>
                       <a
                         href="mailto:hello@greenbridgeenergy.com"
-                        className="font-medium text-[#14211B] hover:text-[#0F3F2E] transition-colors"
+                        className="font-medium text-[#14211B] hover:text-[#0F3F2E] transition-colors break-all"
                       >
                         hello@greenbridgeenergy.com
                       </a>
@@ -269,7 +273,7 @@ export default function App() {
 
       {/* Footer */}
       <footer className="bg-[#0F3F2E] text-[#F7F6F1]">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12 sm:py-14">
+        <div className="page-container pt-12 pb-[max(3rem,env(safe-area-inset-bottom))] sm:pt-14 sm:pb-14">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8 pb-8 border-b border-white/15">
             <div>
               <Logo variant="light" />

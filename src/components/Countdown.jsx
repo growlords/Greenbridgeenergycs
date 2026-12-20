@@ -54,13 +54,24 @@ export default function Countdown() {
         {units.map((unit) => (
           <div
             key={unit.label}
-            className="px-2 py-2.5 sm:px-4 sm:py-3.5 text-center"
+            className="min-w-0 px-1.5 py-2.5 sm:px-4 sm:py-3.5 text-center"
           >
-            <div className="tabular-nums text-lg sm:text-2xl font-semibold tracking-[-0.03em] text-[#14211B] leading-none">
+            <div className="tabular-nums text-[17px] min-[375px]:text-lg sm:text-2xl font-semibold tracking-[-0.03em] text-[#14211B] leading-none">
               {unit.value}
             </div>
-            <div className="mt-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.04em] sm:tracking-[0.08em] text-[#5C6B63]">
-              {unit.label === 'Minutes' ? 'Min' : unit.label === 'Seconds' ? 'Sec' : unit.label}
+            <div className="mt-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.03em] sm:tracking-[0.08em] text-[#5C6B63]">
+              <span className="sm:hidden">
+                {unit.label === 'Hours'
+                  ? 'Hrs'
+                  : unit.label === 'Minutes'
+                  ? 'Min'
+                  : unit.label === 'Seconds'
+                  ? 'Sec'
+                  : unit.label}
+              </span>
+              <span className="hidden sm:inline">
+                {unit.label === 'Minutes' ? 'Min' : unit.label === 'Seconds' ? 'Sec' : unit.label}
+              </span>
             </div>
           </div>
         ))}

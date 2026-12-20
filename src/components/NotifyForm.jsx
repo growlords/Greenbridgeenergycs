@@ -55,10 +55,10 @@ export default function NotifyForm() {
           className="size-5 shrink-0 text-[#0F3F2E] mt-0.5"
           strokeWidth={1.75}
         />
-        <div className="text-sm leading-relaxed text-[#14211B]">
+        <div className="min-w-0 text-sm leading-relaxed text-[#14211B]">
           <p className="font-medium">You’re on the launch list.</p>
-          <p className="text-[#4A5A52]">
-            We’ve recorded <span className="font-medium text-[#14211B]">{email.trim()}</span>{' '}
+          <p className="text-[#4A5A52] break-words">
+            We’ve recorded <span className="font-medium text-[#14211B] break-all">{email.trim()}</span>{' '}
             for launch day updates. Need something sooner?{' '}
             <a
               href="#query"
@@ -93,7 +93,7 @@ export default function NotifyForm() {
             placeholder="you@domain.com"
             aria-invalid={Boolean(error)}
             aria-describedby={error ? 'launch-email-error' : undefined}
-            className={`w-full h-12 rounded-lg border bg-white px-4 text-[15px] text-[#14211B] placeholder:text-[#76847D] transition-colors duration-150 focus:outline-none focus:ring-2 ${
+            className={`w-full h-12 rounded-lg border bg-white px-4 text-base sm:text-[15px] text-[#14211B] placeholder:text-[#76847D] transition-colors duration-150 focus:outline-none focus:ring-2 ${
               error
                 ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
                 : 'border-[#C5C0B3] hover:border-[#8B938E] focus:border-[#0F3F2E] focus:ring-[#0F3F2E]/15'

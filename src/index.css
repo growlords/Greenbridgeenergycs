@@ -35,13 +35,35 @@
 
   body {
     margin: 0;
-    min-height: 100svh;
+    min-height: 100dvh;
     overflow-x: clip;
   }
 
   *:focus-visible {
     outline: 2px solid #0F3F2E;
     outline-offset: 2px;
+  }
+}
+
+.page-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline-start: max(1.25rem, env(safe-area-inset-left));
+  padding-inline-end: max(1.25rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .page-container {
+    padding-inline-start: max(2rem, env(safe-area-inset-left));
+    padding-inline-end: max(2rem, env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-container {
+    padding-inline-start: max(2.5rem, env(safe-area-inset-left));
+    padding-inline-end: max(2.5rem, env(safe-area-inset-right));
   }
 }
 
